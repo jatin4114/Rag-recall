@@ -1,0 +1,52 @@
+{
+  "embedder": "BAAI/bge-small-en-v1.5",
+  "retrieval": [
+    {
+      "config": "keyword",
+      "recall@1": 0.875,
+      "recall@5": 0.969,
+      "mrr": 0.917,
+      "ndcg@5": 0.93,
+      "p50_ms": 0.4
+    },
+    {
+      "config": "dense",
+      "recall@1": 0.906,
+      "recall@5": 0.969,
+      "mrr": 0.938,
+      "ndcg@5": 0.946,
+      "p50_ms": 6.2
+    },
+    {
+      "config": "hybrid",
+      "recall@1": 0.938,
+      "recall@5": 0.969,
+      "mrr": 0.953,
+      "ndcg@5": 0.957,
+      "p50_ms": 6.2
+    },
+    {
+      "config": "hybrid+rerank",
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0,
+      "ndcg@5": 1.0,
+      "p50_ms": 182.1
+    }
+  ],
+  "answers": {
+    "llm": "ollama:qwen2.5:3b",
+    "cases": 38,
+    "answer_accuracy": 0.969,
+    "citation_hit_rate": 0.969,
+    "groundedness": 0.823,
+    "abstention_accuracy": 1.0,
+    "p50_ms": 526.0,
+    "failures": [
+      {
+        "question": "How much notice must I give if I resign after probation?",
+        "answer": "I don't know based on the indexed documents. [1]"
+      }
+    ]
+  }
+}
