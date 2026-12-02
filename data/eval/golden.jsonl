@@ -1,0 +1,38 @@
+{"question": "How many days of annual leave do full-time employees get?", "relevant": ["time-off.md#Annual leave"], "expect": ["24"]}
+{"question": "Can I move unused vacation into next year?", "relevant": ["time-off.md#Annual leave"], "expect": ["8"]}
+{"question": "When do I need a medical certificate for being ill?", "relevant": ["time-off.md#Sick leave"], "expect": ["three", "3"]}
+{"question": "How long is paid time off for a new mother who is the main carer?", "relevant": ["time-off.md#Parental leave"], "expect": ["26"]}
+{"question": "What do I get if I work on a public holiday?", "relevant": ["time-off.md#Public holidays"], "expect": ["compensatory"]}
+{"question": "What is the deadline for filing an expense claim?", "relevant": ["expenses.md#Submitting claims"], "expect": ["30"]}
+{"question": "How much can I spend on food per day when travelling for work?", "relevant": ["expenses.md#Meals"], "expect": ["45"]}
+{"question": "Is premium economy allowed on long flights?", "relevant": ["expenses.md#Flights and hotels"], "expect": ["six", "6"]}
+{"question": "What is the nightly hotel limit in Singapore?", "relevant": ["expenses.md#Flights and hotels"], "expect": ["250"]}
+{"question": "Is there money to set up a desk at home?", "relevant": ["expenses.md#Home office"], "expect": ["600"]}
+{"question": "Which days is the team expected in the office?", "relevant": ["remote-work.md#Working model"], "expect": ["tuesday"]}
+{"question": "What hours should I be available?", "relevant": ["remote-work.md#Core hours"], "expect": ["11"]}
+{"question": "How long can I work from a different country?", "relevant": ["remote-work.md#Working abroad"], "expect": ["30"]}
+{"question": "Are text message codes OK for two-factor login?", "relevant": ["security.md#Accounts and passwords"], "expect": ["not", "no"]}
+{"question": "My laptop was stolen. How quickly must I report it?", "relevant": ["security.md#Devices"], "expect": ["hour"]}
+{"question": "Can I paste customer payment details into an AI chatbot?", "relevant": ["security.md#Data classification"], "expect": ["never", "not", "no", "cannot"]}
+{"question": "How often are production API keys rotated?", "relevant": ["security.md#Key rotation"], "expect": ["90"]}
+{"question": "What counts as a SEV1 incident?", "relevant": ["incidents.md#Severity levels"], "expect": ["outage"]}
+{"question": "How fast must on-call acknowledge a SEV2 page?", "relevant": ["incidents.md#Response times"], "expect": ["15"]}
+{"question": "Who posts status updates during a major outage?", "relevant": ["incidents.md#Roles"], "expect": ["communications"]}
+{"question": "When is the write-up after an incident due?", "relevant": ["incidents.md#Postmortems"], "expect": ["five", "5"]}
+{"question": "How many approvals does a change to billing need?", "relevant": ["engineering.md#Code review"], "expect": ["two", "2"]}
+{"question": "Can we ship a new feature on 25 December?", "relevant": ["engineering.md#Releases"], "expect": ["freeze", "no", "only", "cannot"]}
+{"question": "What should I do if errors spike right after deploying?", "relevant": ["engineering.md#Rollbacks"], "expect": ["roll"]}
+{"question": "What happens to flaky tests?", "relevant": ["engineering.md#Testing"], "expect": ["quarantine"]}
+{"question": "On what date are salaries paid?", "relevant": ["compensation.md#Pay cycle"], "expect": ["last"]}
+{"question": "How much can I spend on conferences and courses each year?", "relevant": ["compensation.md#Learning budget"], "expect": ["1,200", "1200"]}
+{"question": "What is the reward for recommending someone who gets hired?", "relevant": ["compensation.md#Referral bonus"], "expect": ["2,000", "2000"]}
+{"question": "How much notice must I give if I resign after probation?", "relevant": ["compensation.md#Probation and notice"], "expect": ["60"]}
+{"question": "How quickly do Enterprise customers get a reply to urgent tickets?", "relevant": ["support.md#Service plans"], "expect": ["one hour", "1 hour", "one-hour"]}
+{"question": "Can a monthly subscription be refunded?", "relevant": ["support.md#Refunds"], "expect": ["not", "no", "cannot"]}
+{"question": "When is a closed account's data removed from backups?", "relevant": ["support.md#Data deletion"], "expect": ["90"]}
+{"question": "What is the boiling point of tungsten?", "relevant": [], "expect": []}
+{"question": "Who won the 2022 football world cup?", "relevant": [], "expect": []}
+{"question": "Does the company offer a pet insurance plan?", "relevant": [], "expect": []}
+{"question": "What is the stock option vesting schedule?", "relevant": [], "expect": []}
+{"question": "How do I bake sourdough bread?", "relevant": [], "expect": []}
+{"question": "Which parking garage can visitors use?", "relevant": [], "expect": []}
