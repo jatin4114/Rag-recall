@@ -35,6 +35,7 @@ class ExtractiveLLM:
     """
 
     name = "extractive"
+    can_rewrite = False
 
     def stream(self, messages: Sequence[Message]) -> Iterator[str]:
         prompt = messages[-1]["content"]
