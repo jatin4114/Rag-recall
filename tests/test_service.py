@@ -39,6 +39,15 @@ def test_off_topic_question_abstains(service):
     assert answer.abstained and answer.text == ABSTAIN and answer.sources == []
 
 
+def test_a_similar_embedding_overrides_a_low_reranker_score(service):
+    question = "How many weeks of parental leave?"
+    service.settings.min_relevance = 1.0
+    service.settings.min_similarity = 1.0
+    assert service.retrieve(question) == []
+    service.settings.min_similarity = 0.1
+    assert service.retrieve(question)
+
+
 def test_cache_hit_then_invalidated_by_ingest(service):
     question = "How often should keys be rotated?"
     assert not service.ask(question).cached

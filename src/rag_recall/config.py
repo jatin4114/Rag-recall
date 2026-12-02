@@ -31,8 +31,10 @@ class Settings(BaseSettings):
     neighbor_window: int = Field(1, ge=0)
     context_tokens: int = Field(1800, ge=100)
     multi_query: bool = False
-    # Below this reranker relevance the system abstains instead of answering.
+    # The system abstains, without calling the model, only when both the reranker
+    # relevance and the embedding similarity of the best hits fall below these.
     min_relevance: float = Field(0.02, ge=0.0, le=1.0)
+    min_similarity: float = Field(0.62, ge=-1.0, le=1.0)
 
     # Generation
     llm: Literal["extractive", "ollama", "openai"] = "ollama"

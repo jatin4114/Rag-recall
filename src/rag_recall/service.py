@@ -13,6 +13,7 @@ from rag_recall.generation.llm import LLM, LLMError, build_llm, complete
 from rag_recall.generation.prompts import ABSTAIN, answer_messages, expand_messages
 from rag_recall.ingest.pipeline import Indexer
 from rag_recall.memory import SessionStore, condense
+from rag_recall.models import ScoredChunk
 from rag_recall.retrieval.rerank import Reranker, build_reranker
 from rag_recall.retrieval.retriever import Passage, RetrievalOptions, Retriever
 from rag_recall.store import Store
@@ -113,13 +114,20 @@ class RagService:
             return []
         return [line.strip("-*0123456789. \t") for line in reply.splitlines() if line.strip()][:3]
 
+    def _relevant(self, results: list[ScoredChunk]) -> bool:
+        """Either signal can vouch for a hit: cross-encoders score some paraphrases near zero."""
+        return any(
+            r.score >= self.settings.min_relevance
+            or r.signals.get("dense", -1.0) >= self.settings.min_similarity
+            for r in results
+        )
+
     def retrieve(self, question: str) -> list[Passage]:
         """Passages for a standalone question; empty when nothing is relevant enough."""
         if self.store.get_meta("embedder") is not None:
             self.store.ensure_embedder(self.embedder.name)
         results = self.retriever.search(question, self._variants(question))
-        best = max((r.score for r in results), default=0.0)
-        if self.retriever.reranker and best < self.settings.min_relevance:
+        if self.retriever.reranker and not self._relevant(results):
             return []
         return self.retriever.assemble(
             results, self.settings.context_tokens, self.settings.neighbor_window
