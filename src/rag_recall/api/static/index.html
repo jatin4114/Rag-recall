@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rag-recall</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<aside>
+  <h1>Rag-recall</h1>
+  <label for="key">API key (if configured)</label>
+  <input id="key" type="password" autocomplete="off">
+  <h2>Documents</h2>
+  <label class="upload">Add a file
+    <input id="file" type="file" accept=".md,.markdown,.txt,.html,.htm,.pdf">
+  </label>
+  <ul id="documents"></ul>
+  <button id="new-chat" type="button">New conversation</button>
+</aside>
+<main>
+  <div id="log" aria-live="polite">
+    <p class="hint">Ask a question about your indexed documents.</p>
+  </div>
+  <form id="form">
+    <input id="question" placeholder="Ask a question" maxlength="2000" required autocomplete="off">
+    <button id="send">Ask</button>
+  </form>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>

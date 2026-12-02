@@ -73,6 +73,13 @@ def test_unknown_host_is_refused_without_an_api_key(client):
     assert client.get("/healthz", headers={"Host": "evil.example"}).status_code == 400
 
 
+def test_ui_is_served_with_a_content_security_policy(client):
+    page = client.get("/")
+    assert "Rag-recall" in page.text
+    assert "default-src 'self'" in page.headers["content-security-policy"]
+    assert client.get("/static/app.js").status_code == 200
+
+
 def test_model_outage(tmp_path):
     client, service = make_client(tmp_path)
 

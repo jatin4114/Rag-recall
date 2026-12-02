@@ -1,0 +1,49 @@
+:root {
+  --bg: #f7f7f5; --panel: #fff; --ink: #1c1d1f; --muted: #686b70;
+  --line: #e2e2de; --accent: #1f6f5c;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141516; --panel: #1d1f21; --ink: #e9e9e6; --muted: #9a9ea4;
+    --line: #303336; --accent: #5cc2a6;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; display: grid; grid-template-columns: 280px 1fr; height: 100vh;
+  font: 15px/1.55 system-ui, sans-serif; background: var(--bg); color: var(--ink);
+}
+aside {
+  border-right: 1px solid var(--line); background: var(--panel); padding: 20px;
+  display: flex; flex-direction: column; gap: 10px; overflow: auto;
+}
+h1 { font-size: 20px; margin: 0 0 8px; }
+h2 { font-size: 12px; text-transform: uppercase; color: var(--muted); margin: 14px 0 0; }
+label { font-size: 12px; color: var(--muted); }
+input, button {
+  font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--line);
+  border-radius: 8px; padding: 9px 12px; max-width: 100%;
+}
+button { background: var(--accent); border-color: var(--accent); color: var(--panel); cursor: pointer; }
+button:disabled { opacity: .5; cursor: wait; }
+ul { list-style: none; padding: 0; margin: 0; flex: 1; }
+li { display: flex; justify-content: space-between; gap: 8px; padding: 5px 0; font-size: 13px;
+  border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+li button { background: none; border: 0; color: var(--muted); padding: 0 4px; }
+main { display: flex; flex-direction: column; min-height: 0; }
+#log { flex: 1; overflow: auto; padding: 24px max(24px, calc(50% - 400px)); }
+.hint, .meta { color: var(--muted); font-size: 13px; }
+.question { font-weight: 600; margin: 24px 0 8px; }
+.answer { white-space: pre-wrap; background: var(--panel); border: 1px solid var(--line);
+  border-radius: 12px; padding: 14px 16px; }
+.error { color: #c0392b; }
+details { margin: 6px 0; font-size: 13px; }
+details.cited summary { color: var(--accent); font-weight: 600; }
+details p { white-space: pre-wrap; margin: 6px 0 6px 16px; color: var(--muted); }
+form { display: flex; gap: 8px; padding: 16px max(24px, calc(50% - 400px));
+  border-top: 1px solid var(--line); }
+#question { flex: 1; background: var(--panel); }
+@media (max-width: 720px) {
+  body { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  aside { max-height: 40vh; border-right: 0; border-bottom: 1px solid var(--line); }
+}

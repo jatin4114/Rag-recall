@@ -6,11 +6,12 @@ import time
 import uuid
 from collections.abc import Iterator
 from contextlib import asynccontextmanager
-from pathlib import PurePosixPath
+from pathlib import Path, PurePosixPath
 
 from fastapi import APIRouter, Depends, FastAPI, HTTPException, Request, Response, UploadFile
 from fastapi.middleware.trustedhost import TrustedHostMiddleware
-from fastapi.responses import StreamingResponse
+from fastapi.responses import FileResponse, StreamingResponse
+from fastapi.staticfiles import StaticFiles
 from prometheus_client import CONTENT_TYPE_LATEST, generate_latest
 from pydantic import BaseModel, Field
 
@@ -24,6 +25,8 @@ from rag_recall.service import RagService
 from rag_recall.store import EmbeddingMismatchError
 
 log = logging.getLogger("rag_recall.api")
+STATIC = Path(__file__).parent / "static"
+CSP = "default-src 'self'; frame-ancestors 'none'; base-uri 'none'"
 
 
 class Query(BaseModel):
@@ -150,5 +153,10 @@ def create_app(settings: Settings | None = None, service: RagService | None = No
     def delete_session(session_id: str) -> None:
         rag().sessions.clear(session_id)
 
+    @app.get("/", include_in_schema=False)
+    def ui() -> FileResponse:
+        return FileResponse(STATIC / "index.html", headers={"Content-Security-Policy": CSP})
+
+    app.mount("/static", StaticFiles(directory=STATIC), name="static")
     app.include_router(api)
     return app
