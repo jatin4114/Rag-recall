@@ -32,6 +32,12 @@ def test_extractive_llm_quotes_and_cites():
     assert complete(ExtractiveLLM(), answer_messages("zebra?", PASSAGES)) == ABSTAIN
 
 
+def test_extractive_llm_handles_heading_paths_in_titles():
+    chunk = Chunk(text="Keys rotate every 90 days.", ordinal=0, title="Security", heading="Keys")
+    messages = answer_messages("When do keys rotate?", [Passage(1, chunk, chunk.text, 1.0)])
+    assert "90 days" in complete(ExtractiveLLM(), messages)
+
+
 def test_citation_report():
     assert parse_citations("a [1][2] b [2, 3]") == [1, 2, 3]
     good = check_citations("Employees receive 24 days of annual leave. [1]", PASSAGES)

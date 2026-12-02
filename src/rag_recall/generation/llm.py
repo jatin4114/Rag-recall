@@ -42,8 +42,9 @@ class ExtractiveLLM:
         context, _, question = prompt.rpartition("\nQuestion: ")
         terms = set(content_words(question))
         scored: list[tuple[float, int, str, str]] = []
-        blocks = re.findall(r'<source id="(\d+)"[^>]*>\n(.*?)\n</source>', context, flags=re.DOTALL)
-        for number, body in blocks:
+        # Titles contain " > " between headings, so match the quoted attribute explicitly.
+        block = r'<source id="(\d+)" title="[^"]*">\n(.*?)\n</source>'
+        for number, body in re.findall(block, context, flags=re.DOTALL):
             for sentence in sentences(body.replace("\n", "\n\n")):
                 overlap = len(terms & set(content_words(sentence)))
                 if overlap:
