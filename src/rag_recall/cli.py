@@ -2,6 +2,7 @@
 
 import json
 import sys
+import tempfile
 import uuid
 from pathlib import Path
 
@@ -128,6 +129,41 @@ def reset(yes: bool = typer.Option(False, "--yes", help="Skip the confirmation."
         typer.confirm("Delete the whole index?", abort=True)
     Store(Settings().db_path).reset()
     console.print("index cleared")
+
+
+@app.command("eval")
+def evaluate(
+    cases: Path = typer.Argument(Path("data/eval/golden.jsonl"), exists=True),
+    corpus: Path = typer.Option(Path("data/corpus"), exists=True, help="Documents to index."),
+    answers: bool = typer.Option(False, help="Also generate and grade answers."),
+    output: Path = typer.Option(None, help="Write the JSON report here."),
+    min_recall: float = typer.Option(0.0, help="Fail if the best config's recall is lower."),
+) -> None:
+    """Evaluate retrieval (and optionally answers) in a throwaway index."""
+    from rag_recall.evaluation import runner
+
+    with tempfile.TemporaryDirectory() as scratch:
+        settings = Settings().model_copy(update={"data_dir": Path(scratch)})
+        service = RagService.create(settings)
+        try:
+            service.indexer.add_path(corpus)
+            loaded = runner.load_cases(cases)
+            rows = runner.evaluate_retrieval(service, loaded)
+            console.out(runner.markdown_table(rows))
+            report: dict = {"embedder": service.embedder.name, "retrieval": rows}
+            if answers:
+                report["answers"] = runner.evaluate_answers(service, loaded)
+                console.out(json.dumps(report["answers"], indent=2))
+        except (LLMError, RuntimeError, ValueError) as exc:
+            raise _fail(exc) from exc
+        finally:
+            service.close()
+    if output:
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(json.dumps(report, indent=2), encoding="utf-8")
+    recall = rows[-1][f"recall@{settings.top_k}"]
+    if recall < min_recall:
+        raise _fail(ValueError(f"recall {recall} is below the required {min_recall}"))
 
 
 @app.command()
