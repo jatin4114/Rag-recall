@@ -5,6 +5,8 @@ import time
 from collections.abc import Iterator
 from dataclasses import asdict, dataclass, field
 
+import numpy as np
+
 from rag_recall.cache import SemanticCache
 from rag_recall.config import Settings
 from rag_recall.embeddings import Embedder, build_embedder
@@ -137,7 +139,7 @@ class RagService:
         started = time.perf_counter()
         history = self.sessions.history(session_id) if session_id else []
         standalone = condense(question, history, self.llm)
-        vector = self.embedder.embed_query(standalone) if self.cache else None
+        vector = self.embedder.embed_query(standalone) if self.cache else np.empty(0)
         version = self.store.version
 
         if self.cache:
