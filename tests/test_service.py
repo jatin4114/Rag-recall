@@ -48,6 +48,11 @@ def test_a_similar_embedding_overrides_a_low_reranker_score(service):
     assert service.retrieve(question)
 
 
+def test_irrelevant_hits_are_left_out_of_the_context(service):
+    passages = service.retrieve("How many weeks of paid parental leave?")
+    assert passages and "security.md" not in {p.chunk.source for p in passages}
+
+
 def test_cache_hit_then_invalidated_by_ingest(service):
     question = "How often should keys be rotated?"
     assert not service.ask(question).cached

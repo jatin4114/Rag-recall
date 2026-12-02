@@ -114,12 +114,11 @@ class RagService:
             return []
         return [line.strip("-*0123456789. \t") for line in reply.splitlines() if line.strip()][:3]
 
-    def _relevant(self, results: list[ScoredChunk]) -> bool:
+    def _vouched(self, result: ScoredChunk) -> bool:
         """Either signal can vouch for a hit: cross-encoders score some paraphrases near zero."""
-        return any(
-            r.score >= self.settings.min_relevance
-            or r.signals.get("dense", -1.0) >= self.settings.min_similarity
-            for r in results
+        return (
+            result.score >= self.settings.min_relevance
+            or result.signals.get("dense", -1.0) >= self.settings.min_similarity
         )
 
     def retrieve(self, question: str) -> list[Passage]:
@@ -127,8 +126,8 @@ class RagService:
         if self.store.get_meta("embedder") is not None:
             self.store.ensure_embedder(self.embedder.name)
         results = self.retriever.search(question, self._variants(question))
-        if self.retriever.reranker and not self._relevant(results):
-            return []
+        if self.retriever.reranker:
+            results = [r for r in results if self._vouched(r)]
         return self.retriever.assemble(
             results, self.settings.context_tokens, self.settings.neighbor_window
         )
