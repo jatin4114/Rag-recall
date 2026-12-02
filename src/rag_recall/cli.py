@@ -1,6 +1,7 @@
 """Command line interface."""
 
 import json
+import logging
 import sys
 import tempfile
 import uuid
@@ -176,6 +177,7 @@ def serve(host: str = "127.0.0.1", port: int = 8000) -> None:
 
     from rag_recall.api.app import create_app
 
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
     uvicorn.run(create_app(settings), host=host, port=port)
 
 
