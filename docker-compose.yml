@@ -1,0 +1,22 @@
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      RAG_API_KEY: ${RAG_API_KEY:?set RAG_API_KEY in your shell or .env}
+      RAG_OLLAMA_URL: http://ollama:11434
+      RAG_LLM_MODEL: ${RAG_LLM_MODEL:-qwen2.5:3b}
+    volumes:
+      - app-data:/data
+    depends_on:
+      - ollama
+
+  ollama:
+    image: ollama/ollama:latest
+    volumes:
+      - ollama-data:/root/.ollama
+
+volumes:
+  app-data:
+  ollama-data:
